@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>io.github.mhuang-cs</groupId>
+        <artifactId>java-internals-lab</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>mini-spring</artifactId>
+    <packaging>jar</packaging>
+
+    <name>mini-spring</name>
+    <description>手写极简 Spring IoC 容器、依赖注入与 JDK 动态代理 AOP 引擎</description>
+</project>

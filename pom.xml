@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.github.mhuang-cs</groupId>
+    <artifactId>java-internals-lab</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>java-internals-lab</name>
+    <description>Java 核心框架内核与现代并发原型实验室（基于 JDK 21）</description>
+
+    <!-- 聚合子模块：后续新增 mini-threadpool / mini-rpc 等只需在此追加一行 <module> -->
+    <modules>
+        <module>mini-spring</module>
+    </modules>
+
+    <!-- 全局统一构建属性 -->
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- 常用依赖版本统一锁定（供未来子模块按需引用） -->
+        <junit-jupiter.version>5.11.4</junit-jupiter.version>
+        <slf4j.version>2.0.16</slf4j.version>
+        <netty.version>4.1.115.Final</netty.version>
+    </properties>
+
+    <!-- 依赖版本仲裁：只锁版本，不强制引入，保证 mini-spring 保持纯 JDK 零第三方依赖 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- JUnit 5 单元测试 BOM -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit-jupiter.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- SLF4J 日志门面（供未来并发/网络模块按需引入） -->
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-api</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.slf4j</groupId>
+                <artifactId>slf4j-simple</artifactId>
+                <version>${slf4j.version}</version>
+            </dependency>
+
+            <!-- Netty 4（供未来 mini-rpc 模块按需引入） -->
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-all</artifactId>
+                <version>${netty.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- 锁定 Maven 编译插件版本与 JDK 21 目标字节码 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>3.13.0</version>
+                    <configuration>
+                        <release>${maven.compiler.release}</release>
+                        <encoding>${project.build.sourceEncoding}</encoding>
+                    </configuration>
+                </plugin>
+                <!-- 支持 JUnit 5 单元测试执行 -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.5.2</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>
