@@ -15,6 +15,7 @@
     <!-- 聚合子模块：后续新增 mini-threadpool / mini-rpc 等只需在此追加一行 <module> -->
     <modules>
         <module>mini-spring</module>
+        <module>spring-source-lab</module>
     </modules>
 
     <!-- 全局统一构建属性 -->
