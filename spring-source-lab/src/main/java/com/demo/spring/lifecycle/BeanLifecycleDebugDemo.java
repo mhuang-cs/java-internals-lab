@@ -24,6 +24,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
+import org.springframework.core.Ordered;
+import org.springframework.core.PriorityOrdered;
 import org.springframework.stereotype.Component;
 
 /**
@@ -153,9 +155,14 @@ public class BeanLifecycleDebugDemo {
     }
 
     @Component
-    static class CustomLifecyclePostProcessor implements InstantiationAwareBeanPostProcessor {
+    static class CustomLifecyclePostProcessor implements InstantiationAwareBeanPostProcessor, PriorityOrdered {
         private boolean isTarget(String beanName) {
             return "lifecycleDemoBean".equals(beanName);
+        }
+
+        @Override
+        public int getOrder() {
+            return Ordered.HIGHEST_PRECEDENCE;
         }
 
         @Override
@@ -177,7 +184,7 @@ public class BeanLifecycleDebugDemo {
         @Override
         public PropertyValues postProcessProperties(PropertyValues pvs, Object bean, String beanName) {
             if (isTarget(beanName)) {
-                System.out.println("[③ 实例化后扩展] postProcessProperties()");
+                System.out.println("[④ 属性填充扩展] postProcessProperties()");
             }
             return pvs;
         }
@@ -208,4 +215,3 @@ public class BeanLifecycleDebugDemo {
         }
     }
 }
-
